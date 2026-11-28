@@ -1,1 +1,24 @@
+# Local session scratchpad (never committed)
 .session/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.obsidian/workspace*.json
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Heavy raw production media (keep only lightweight previews in src/assets/)
+*.mov
+*.mp4
+*.mkv
+*.avi
+*.wav
+*.aiff
+*.raw
+*.cr2
+*.nef
+*.dng
+!src/assets/**
