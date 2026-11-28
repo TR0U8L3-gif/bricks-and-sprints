@@ -3,6 +3,9 @@ ignorePaths: []
 dictionaryDefinitions: []
 dictionaries: []
 words:
+  - frontmatter
+  - grimoire
+  - oneline
   - pathlib
   - pycache
 ignoreWords: []
