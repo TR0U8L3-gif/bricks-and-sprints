@@ -1,0 +1,26 @@
+{
+  "docs_root": "docs",
+  "areas": ["processes", "products", "projects"],
+  "root_files": ["README.md"],
+  "session_dir": ".session",
+  "project": {
+    "human_dir": "docs/projects/grimoire",
+    "map_files": ["docs/projects/grimoire/ARCHITECTURE.md"],
+    "map_ceiling": 120,
+    "map_hard_ceiling": 250,
+    "raw_dir": "docs/projects/raw",
+    "wiki_dir": "docs/projects/wiki"
+  },
+  "okf": {
+    "version": "0.3",
+    "wiki_types": ["Concept", "Playbook", "Pitfall", "Reference"],
+    "required_wiki_fields": ["type", "title", "description", "generated", "sources"],
+    "allowed_statuses": ["draft", "stable", "deprecated"],
+    "stale_after_types": ["Reference"]
+  },
+  "rules": {
+    "disallow_wikilinks": true,
+    "require_relative_links": true,
+    "require_index_coverage": true
+  }
+}
