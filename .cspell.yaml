@@ -3,10 +3,16 @@ ignorePaths: []
 dictionaryDefinitions: []
 dictionaries: []
 words:
+  - burndown
   - frontmatter
   - grimoire
+  - Karpathy
   - oneline
   - pathlib
   - pycache
+  - stdlib
+  - unlogged
+  - WIKILINK
+  - wikilinks
 ignoreWords: []
 import: []
