@@ -119,10 +119,55 @@ class TestConfigValidation(unittest.TestCase):
         self.assertFalse(any(f.level == "warning" and "session_dir" in f.what for f in findings))
 
 
+class TestFrontmatterYaml(unittest.TestCase):
+    """Strict-YAML guard for values that zero-dependency parsing would miss."""
+
+    def test_quoted_block_scalars_and_urls_are_accepted(self) -> None:
+        raw = (
+            "description: 'A: b'\n"
+            'title: "C: d"\n'
+            "body: >-\n"
+            "  x: y\n"
+            "home: https://example.com/a\n"
+            "time: 12:30\n"
+            'verified: { by: "human:tester", at: "2026-01-01T00:00:00Z" }\n'
+        )
+        self.assertEqual(_common.yaml_frontmatter_problems(raw), [])
+
+    def test_unquoted_colon_space_is_reported(self) -> None:
+        problems = _common.yaml_frontmatter_problems("name: demo\ndescription: Demo: broken\n")
+        self.assertEqual([(line, key) for line, key, _ in problems], [(3, "description")])
+        self.assertIn("single quotes", problems[0][2])
+
+    def test_unquoted_comment_marker_is_reported(self) -> None:
+        problems = _common.yaml_frontmatter_problems("description: demo # note\n")
+        self.assertEqual([key for _line, key, _ in problems], ["description"])
+
+    def test_indented_and_quoted_lines_are_ignored(self) -> None:
+        raw = "sources:\n  - id: a: b\n  note: c: d\n"
+        self.assertEqual(_common.yaml_frontmatter_problems(raw), [])
+
+
 class TestSkillValidation(unittest.TestCase):
     def test_package_skills_are_valid(self) -> None:
         errors = [f for f in doctor.validate_skills() if f.level == "error"]
         self.assertEqual(errors, [])
+
+    def test_packaged_skills_have_yaml_safe_frontmatter(self) -> None:
+        offending: dict[str, list[tuple[int, str, str]]] = {}
+        for skill in _common.iter_skills():
+            parsed = _common.parse_frontmatter(skill / "SKILL.md")
+            self.assertIsNotNone(parsed, f"{skill.name} has no frontmatter")
+            problems = _common.yaml_frontmatter_problems(parsed[1])
+            if problems:
+                offending[skill.name] = problems
+        self.assertEqual(offending, {})
+
+    def test_unquoted_colon_in_description_is_an_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            write_skill(Path(tmp) / "demo", "demo", "Demo: broken")
+            errors = [f for f in doctor.validate_skills(Path(tmp)) if f.level == "error"]
+            self.assertTrue(any("single quotes" in f.what for f in errors))
 
     def test_name_must_match_folder(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

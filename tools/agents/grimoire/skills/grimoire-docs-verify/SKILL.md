@@ -1,6 +1,6 @@
 ---
 name: grimoire-docs-verify
-description: Surgical 1-5 file action to record human verification (`verified`) on confirmed `wiki/` concepts or retire obsolete concepts (`status: deprecated` + `superseded_by`).
+description: 'Surgical 1-5 file action to record human verification (`verified`) on confirmed `wiki/` concepts or retire obsolete concepts (`status: deprecated` + `superseded_by`).'
 ---
 
 # Docs Verify & Deprecate

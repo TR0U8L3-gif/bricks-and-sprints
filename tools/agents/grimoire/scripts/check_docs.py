@@ -36,6 +36,7 @@ from _common import (  # noqa: E402
     scan_document,
     to_utc_datetime,
     unquote,
+    yaml_frontmatter_problems,
 )
 
 
@@ -228,6 +229,9 @@ def _check_wiki_concept(
     """Validate one OKF v0.3 concept page."""
     findings: list[Finding] = []
     fields, raw_fm = parsed
+
+    for line_number, key, problem in yaml_frontmatter_problems(raw_fm):
+        findings.append(Finding("error", rel_doc, f"`{key}` {problem} (frontmatter line {line_number})"))
 
     missing = [field for field in rules.required_fields if not _has_field(fields, raw_fm, field)]
     if missing:

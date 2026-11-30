@@ -1,6 +1,6 @@
 ---
 name: grimoire-session-curate
-description: Post-plan and post-build session sync + ETL normalization: compare `.session/<topic-slug>/` against the actual implementation/git diff, strip raw code and chat noise, and produce clean `candidates.md` ready for `grimoire-wiki-ingest`.
+description: 'Post-plan and post-build session sync + ETL normalization: compare `.session/<topic-slug>/` against the actual implementation/git diff, strip raw code and chat noise, and produce clean `candidates.md` ready for `grimoire-wiki-ingest`.'
 ---
 
 # Session Curate (Sync & Normalize)

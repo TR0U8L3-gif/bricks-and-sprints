@@ -89,6 +89,22 @@ class TestDocsScripts(unittest.TestCase):
             _, findings = check_docs.run_checks(root, base_config())
             self.assertEqual(findings, [])
 
+    def test_unquoted_colon_description_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scaffold_valid_repo(root)
+            concept = root / "docs" / "projects" / "wiki" / "concepts" / "sample.md"
+            text = concept.read_text(encoding="utf-8")
+            concept.write_text(
+                text.replace(
+                    "description: Sample concept for unit tests",
+                    "description: Sample: broken",
+                ),
+                encoding="utf-8",
+            )
+            _, findings = check_docs.run_checks(root, base_config())
+            self.assertTrue(any("single quotes" in finding.what for finding in findings))
+
     def test_unlinked_document_is_not_a_warning(self) -> None:
         """Navigation is folder-based: docs do not need a link from docs/README.md."""
         with tempfile.TemporaryDirectory() as tmp:

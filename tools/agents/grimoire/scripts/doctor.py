@@ -31,6 +31,7 @@ from _common import (  # noqa: E402
     relative_links_of,
     report,
     skill_entry_problem,
+    yaml_frontmatter_problems,
 )
 
 PACKAGE_DIR = SCRIPT_DIR.parent
@@ -151,7 +152,11 @@ def validate_skills(skills_dir: Path = SKILLS_DIR) -> list[Finding]:
         if parsed is None:
             findings.append(Finding("error", where, "missing YAML frontmatter"))
             continue
-        fields, _raw = parsed
+        fields, raw_fm = parsed
+        for line_number, key, problem in yaml_frontmatter_problems(raw_fm):
+            findings.append(
+                Finding("error", where, f"`{key}` {problem} (frontmatter line {line_number})")
+            )
         name = fields.get("name", "").strip()
         description = fields.get("description", "").strip()
         if not name:

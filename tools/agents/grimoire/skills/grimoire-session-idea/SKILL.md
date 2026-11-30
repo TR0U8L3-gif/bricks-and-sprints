@@ -1,6 +1,6 @@
 ---
 name: grimoire-session-idea
-description: Start a new topic or sprint exploration: orient against existing grimoire/ and wiki/ knowledge, create `.session/<topic-slug>/`, and brainstorm requirements without editing `src/` or `docs/`.
+description: 'Start a new topic or sprint exploration: orient against existing grimoire/ and wiki/ knowledge, create `.session/<topic-slug>/`, and brainstorm requirements without editing `src/` or `docs/`.'
 ---
 
 # Session Idea & Orientation

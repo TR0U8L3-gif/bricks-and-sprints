@@ -142,6 +142,55 @@ def unquote(value: str) -> str:
     return value
 
 
+# Characters that cannot start a valid YAML node in any form. Flow collections
+# (`[`, `{`), anchors (`&`), aliases (`*`), and tags (`!`) are deliberately
+# absent: those open valid YAML constructs and would be false positives.
+INVALID_PLAIN_SCALAR_STARTS = "#,%@`]}"
+
+
+def yaml_scalar_problem(value: str) -> str | None:
+    """Explain why a bare YAML scalar would break a strict parser, or return `None`.
+
+    `value` is the text after `key:` with surrounding whitespace removed. Quoted
+    scalars, block scalars, flow collections, and empty values are accepted as
+    written. This is a targeted guard for the mistakes that make the whole
+    frontmatter block invalid, not a YAML grammar implementation.
+    """
+    if not value or value[0] in ('"', "'") or value[0] in ("|", ">", "{", "["):
+        return None
+    if "\t" in value:
+        return "unquoted YAML scalar contains a tab"
+    for marker in (": ", " #"):
+        if marker in value:
+            return f'unquoted YAML scalar contains "{marker}"; wrap the value in single quotes'
+    if value.endswith(":"):
+        return 'unquoted YAML scalar ends with ":"; wrap the value in single quotes'
+    if value[0] in INVALID_PLAIN_SCALAR_STARTS:
+        return f'unquoted YAML scalar starts with the indicator "{value[0]}"; wrap the value in quotes'
+    return None
+
+
+def yaml_frontmatter_problems(raw: str) -> list[tuple[int, str, str]]:
+    """Return `(line, key, problem)` for top-level scalars a strict parser rejects.
+
+    `raw` is the frontmatter body returned by `parse_frontmatter`. `line` is the
+    1-based line number in the source document, so the report points at the
+    offending line without re-reading the file.
+    """
+    problems: list[tuple[int, str, str]] = []
+    for offset, line in enumerate(raw.splitlines(), start=1):
+        if not line or line.startswith((" ", "\t", "-", "#")) or ":" not in line:
+            continue
+        key, _, value = line.partition(":")
+        key = key.strip()
+        if not key:
+            continue
+        problem = yaml_scalar_problem(value.strip())
+        if problem is not None:
+            problems.append((offset + 1, key, problem))
+    return problems
+
+
 def parse_moment(value: str, require_offset_for_datetime: bool = False) -> datetime | date | None:
     """Parse an RFC 3339 date-time or `YYYY-MM-DD` date, returning `None` if invalid."""
     cleaned = unquote(value.strip())

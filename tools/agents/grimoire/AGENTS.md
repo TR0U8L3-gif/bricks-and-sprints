@@ -39,6 +39,7 @@ Drop: raw code dumps, file trees, session narration, and current task lists.
 - Follow OKF v0.3 in `wiki/`: required frontmatter (`type`, `title`, `description`, `generated`, `sources`), RFC 3339 timestamps with `Z` or offset, `sources[].id` matched with `[^id]` footnotes in prose.
 - **Never forge human verification:** only stamp `verified: { by: "human:<id>", at: "..." }` when that person explicitly confirmed the content and provided their ID.
 - Never cite `session_dir` in `docs/`. Cite immutable `raw/` files, URLs, or git commits (`git:@<sha>:<path>`).
+- **Quote values with YAML markers:** wrap a `description` (skill or OKF) in single quotes when it contains `": "` or `" #"`. An unquoted value makes strict YAML parsers reject the whole frontmatter, and clients that parse it with a real YAML library (such as the DeepSeek Harness skill loader) then skip the file silently. `doctor.py` and `check_docs.py` report it as an error.
 
 ## 4. Standard Workflow (`grimoire-*` Skills)
 
