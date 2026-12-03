@@ -3,16 +3,59 @@ ignorePaths: []
 dictionaryDefinitions: []
 dictionaries: []
 words:
+  - Accountabilities
+  - ADR
+  - agilepeople
+  - benday
   - burndown
+  - Burnup
+  - Chesterton
+  - Chesterton's
+  - coachable
+  - DORA
+  - Dugan
+  - Edmondson
+  - Edmondson's
   - frontmatter
+  - Gantt
+  - Goldratt
+  - Goodhart's
   - grimoire
+  - improv
+  - inspectable
+  - Jeffries
   - Karpathy
+  - Lakoff
+  - Lakoff's
+  - LeSS
+  - MCP
+  - MoSCoW
+  - NoEstimates
   - oneline
+  - Partitionable
   - pathlib
+  - projectmanagement
   - pycache
+  - SAFe
+  - softwaredevelopment
+  - Spolsky
+  - Spolsky's
   - stdlib
+  - TFVC
+  - Timebox
+  - Timeboxed
+  - timeboxes
+  - timesheets
+  - underchallenged
+  - unintegrated
   - unlogged
+  - unpartitionable
+  - Untick
+  - VSLive
+  - Westrum
+  - Westrum's
   - WIKILINK
   - wikilinks
+  - WSJF
 ignoreWords: []
 import: []

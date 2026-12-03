@@ -14,6 +14,11 @@ Follow [`tools/agents/grimoire/AGENTS.md`](tools/agents/grimoire/AGENTS.md) and 
 - **Read-only git allowed:** `git status`, `git diff`, `git log`, `git ls-files` and similar are fine.
 - **Conventional Commits for suggested messages:** always use Conventional Commits format (e.g., feat:, fix:, docs:, chore:) when suggesting a commit message.
 
+## Markdown Policy
+
+- **No HTML in Markdown:** never use `<div>`, `<span>`, `<br>` or similar HTML tags in committed Markdown files. Use Markdown syntax only.
+- **Follow markdown linting rules:** follow rules from [`markdownlint`](https://github.com/DavidAnson/markdownlint/tree/v0.42.2/doc)
+
 ## Documenting Policy
 
 - **Scratch stays out of `docs/`:** place temporary plans, brainstorms, and checkpoints in `.session/<topic-slug>/` with `session_status: active | curated | disposable`.
