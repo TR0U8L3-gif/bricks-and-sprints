@@ -24,16 +24,16 @@ jobs:
           fetch-depth: 0
 
       - name: Stage Quartz content
-        run: python3 .github/scripts/prepare_content.py docs/processes content
+        run: python3 .github/scripts/prepare_content.py docs "${RUNNER_TEMP}/quartz-content"
 
       - name: Build Quartz site
         uses: quartz-community/action@v1
         with:
           quartz-version: 5.4.2
-          directory: content
+          directory: ${{ runner.temp }}/quartz-content
           configuration: |
             configuration:
-              pageTitle: Processes
+              pageTitle: Documentation
             plugins:
               - source: "@quartz-community/article-title"
                 enabled: false
