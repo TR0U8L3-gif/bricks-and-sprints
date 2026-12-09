@@ -5,7 +5,9 @@ description: "What Sprint 0 settled, what it rejected, and what was deferred to 
 generated:
   by: "opencode/deepseek-v4.1-flash-free"
   at: "2026-12-05T00:00:00Z"
-status: draft
+verified:
+  - { by: "human:TR0U8L3-gif", at: "2026-12-09T20:23:30Z" }
+status: stable
 tags: ["scrum", "sprint-0", "documentation", "decisions"]
 stale_after: "2027-12-05"
 sources:
@@ -66,7 +68,11 @@ Sprint 0 was the setup sprint. This page records the decisions that still shape 
 Most of these decisions are visible in the repository as an absence: no FDLC file, no manual backlog, no bilingual tree. The absence is easy to misread as an oversight. This page records the intent and the rejected alternatives.[^issue-33][^project-board]
 
 [^issue-33]: GitHub Issue #33, "document how we work as a team", <https://github.com/TR0U8L3-gif/bricks-and-sprints/issues/33>.
+
 [^project-board]: Bricks & Sprints project board, <https://github.com/users/TR0U8L3-gif/projects/5>.
+
 [^documenting]: Documenting rules, `docs/processes/documenting/documenting.md`.
+
 [^dor]: Definition of Ready and acceptance criteria, `docs/processes/scrum/definition-of-ready-and-acceptance-criteria/summary.md`.
+
 [^dod]: Definition of Done and increment, `docs/processes/scrum/definition-of-done-and-increment/summary.md`.

@@ -14,6 +14,11 @@ Compiled knowledge about **Bricks & Sprints**, a stop-motion film (creative conc
 - [How we work as a team: pre-sprint meeting](team-working-agreement.md): roles, weekly cadence, asynchronous Daily, board conventions, and the learning roadmap.
 - [Sprint 0 decisions and documentation scope](sprint-0-decisions.md): what was settled, rejected, moved to Sprint 1, or deferred.
 
+## Tooling and board
+
+- [GitHub Projects board model and views](github-projects-board.md): field semantics, view catalog, and iteration cadence of the team board.
+- [GitHub Projects board pitfalls](github-projects-board-pitfalls.md): symptoms, causes, and fixes for the board traps the team already hit.
+
 ## Reporting and evidence
 
 - [Report evidence system](report-evidence-system.md): how sprint evidence is collected and compiled into the final report.
