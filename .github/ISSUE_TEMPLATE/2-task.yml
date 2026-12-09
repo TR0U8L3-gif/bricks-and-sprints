@@ -1,0 +1,61 @@
+name: Task
+description: A person-sized piece of work under a Feature.
+type: Task
+projects: ["TR0U8L3-gif/5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a **Task**: a person-sized piece of work under one Feature.
+
+        - After creating the issue, add it as a sub-issue of the parent Feature and set `Priority`, `Iteration`, and `Parent issue` on the project board.
+        - Keep one Task small enough for one person to finish within a sprint.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What needs to be done and why
+      description: A clear outcome, not a list of activities.
+      placeholder: "Produce ..., so that ..."
+    validations:
+      required: true
+  - type: input
+    id: work-area
+    attributes:
+      label: Work area
+      description: "Optional free-text category, for example Concept and script, Staging and shooting, Audio and edit, Documentation, or Repository and tooling."
+      placeholder: "Staging and shooting"
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Observable conditions that mean this Task is complete.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: input
+    id: parent-feature
+    attributes:
+      label: Parent Feature
+      description: Issue number of the Feature this Task belongs to. Set the real link as a sub-issue after creation.
+      placeholder: "#123"
+    validations:
+      required: false
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: What must be ready before this Task can start.
+      placeholder: "#45, approved script, available equipment"
+    validations:
+      required: false
+  - type: textarea
+    id: links
+    attributes:
+      label: Links and evidence
+      description: Screenshots, files, commits, or references.
+    validations:
+      required: false

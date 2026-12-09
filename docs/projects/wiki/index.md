@@ -18,6 +18,7 @@ Compiled knowledge about **Bricks & Sprints**, a stop-motion film (creative conc
 
 - [GitHub Projects board model and views](github-projects-board.md): field semantics, view catalog, and iteration cadence of the team board.
 - [GitHub Projects board pitfalls](github-projects-board-pitfalls.md): symptoms, causes, and fixes for the board traps the team already hit.
+- [Issue templates: features, tasks, and bugs](issue-templates.md): which form to use, what it sets automatically, and which planning fields stay on the board.
 
 ## Reporting and evidence
 
