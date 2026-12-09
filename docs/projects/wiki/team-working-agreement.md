@@ -5,7 +5,9 @@ description: "Team decisions from the pre-sprint meeting: roles, weekly sprints,
 generated:
   by: "opencode/deepseek-v4.1-flash-free"
   at: "2026-12-05T00:00:00Z"
-status: draft
+verified:
+  - { by: "human:TR0U8L3-gif", at: "2026-12-09T20:23:30Z" }
+status: stable
 tags: ["scrum", "team-process", "github-projects", "meeting"]
 stale_after: "2027-12-05"
 sources:
@@ -37,7 +39,7 @@ The team uses the three Scrum accountabilities. Names are not published; people 
 
 ## Weekly cadence
 
-The team runs **one-week sprints**. The first iteration runs from 2026-12-06 to 2026-12-13. The team plans four sprints; the course template lists three, and the team has consent for four.
+The team runs **one-week sprints**. The first iteration runs from 2026-12-06 to 2026-12-12. The report covers four delivery sprints, not three (see [Sprint 0 decisions and documentation scope](sprint-0-decisions.md)).
 
 | When | Event | What happens |
 | :--- | :--- | :--- |
@@ -60,12 +62,8 @@ The Daily is asynchronous because every team member studies part-time and has ot
 
 ## Board conventions
 
-The team uses the GitHub Project board.[^project-board]
+The team uses the GitHub Project board.[^project-board] The field names, the WIP limits, the view catalog, and the iteration dates are kept in [GitHub Projects board model and views](github-projects-board.md), so a board change is recorded once and this agreement does not drift from it.
 
-- **Status:** `Ideas`, `Todo`, `In progress`, `Done`.
-- **Priority:** `P0`, `P1`, `P2`.
-- **Planning fields:** `Estimate` and `Iteration`.
-- **WIP limits:** Todo 30, In progress 7, Done unlimited, Ideas unlimited. Ideas is an inbox, not a work queue.
 - Tasks are moved between columns as work progresses; the board is the shared source of truth for status.
 
 ## Learning roadmap

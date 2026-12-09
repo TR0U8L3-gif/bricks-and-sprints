@@ -5,7 +5,9 @@ description: "What Sprint 0 settled, what it rejected, and what was deferred to 
 generated:
   by: "opencode/deepseek-v4.1-flash-free"
   at: "2026-12-05T00:00:00Z"
-status: draft
+verified:
+  - { by: "human:TR0U8L3-gif", at: "2026-12-09T20:23:30Z" }
+status: stable
 tags: ["scrum", "sprint-0", "documentation", "decisions"]
 stale_after: "2027-12-05"
 sources:
