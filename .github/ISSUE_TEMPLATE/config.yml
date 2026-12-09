@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project knowledge base
+    url: https://github.com/TR0U8L3-gif/bricks-and-sprints/blob/main/docs/projects/wiki/index.md
+    about: Read the project and process knowledge before opening an issue.

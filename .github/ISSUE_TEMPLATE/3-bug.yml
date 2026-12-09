@@ -1,0 +1,68 @@
+name: Bug
+description: Something is broken or does not work as expected.
+labels: ["bug"]
+type: Bug
+projects: ["TR0U8L3-gif/5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a **Bug** in documentation, repository tooling, the GitHub Project, or production work.
+
+        - Set `Priority` (P0, P1, P2) and `Iteration` on the project board after creating the issue.
+        - Include enough detail for someone else to reproduce the problem.
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: What happens
+      description: The current, incorrect behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: What should happen
+      description: The expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reliably trigger the problem.
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Area or component
+      description: "Optional free-text area, for example Documentation, Repository tooling, GitHub Projects, Shooting, Audio, or Editing."
+      placeholder: "GitHub Projects"
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Where the problem occurs.
+      placeholder: "macOS, Safari, github.com, commit f1b300b"
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots, logs, or links. Drag files into this field if needed.
+    validations:
+      required: false
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Anything else that helps explain or fix the problem.
+    validations:
+      required: false

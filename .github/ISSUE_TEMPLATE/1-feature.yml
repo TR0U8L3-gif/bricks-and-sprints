@@ -1,0 +1,70 @@
+name: Feature
+description: A product requirement or user story that will be split into Tasks.
+labels: ["enhancement"]
+type: Feature
+projects: ["TR0U8L3-gif/5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a **Feature**: a requirement or user story that delivers value and will be split into smaller Tasks.
+
+        - A raw idea that is not refined yet belongs in the `Ideas` column as a draft issue.
+        - After creating the issue, set `Priority`, `Iteration`, and `Parent issue` on the project board. The board is the source of truth for planning fields.
+        - Acceptance criteria are required. Add one checklist item per observable outcome.
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User story
+      description: "Describe the need in the format: As a ..., I want ..., so that ...."
+      placeholder: "As a client, I want ..., so that ..."
+    validations:
+      required: true
+  - type: textarea
+    id: problem-context
+    attributes:
+      label: Problem and context
+      description: What problem does this solve, and why is it worth doing now?
+      placeholder: "The client needs ..., because ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Conditions the Feature must satisfy to be accepted by the Product Owner.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What this Feature deliberately does not cover.
+    validations:
+      required: false
+  - type: input
+    id: parent-epic
+    attributes:
+      label: Parent Epic
+      description: Issue number of the Epic this Feature belongs to, if any. Set the real link on the project board after creation.
+      placeholder: "#123"
+    validations:
+      required: false
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Scenarios, assets, decisions, or issues that must be ready first.
+      placeholder: "#45, approved script, LEGO set 1234"
+    validations:
+      required: false
+  - type: textarea
+    id: links
+    attributes:
+      label: Links and evidence
+      description: References, designs, or files that help understand the Feature.
+    validations:
+      required: false
