@@ -90,5 +90,7 @@ Three entries describe deliberate configuration rather than defects: the empty `
 - [GitHub Projects board model and views](github-projects-board.md): fields, views, and iteration dates that these symptoms refer to.
 
 [^project]: GitHub Project #5, "bricks and sprints project", read through the GraphQL API on 2026-12-09, <https://github.com/users/TR0U8L3-gif/projects/5>.
+
 [^board-docs]: GitHub Docs, "Customizing the board layout", <https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout>.
+
 [^filter-docs]: GitHub Docs, "Filtering projects: filtering by parent issue", <https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects>.

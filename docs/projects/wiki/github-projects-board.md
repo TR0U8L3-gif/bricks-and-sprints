@@ -32,16 +32,16 @@ Snapshot on 2026-12-09: 33 items, 18 fields, 6 views[^project].
 
 ## Field model
 
-| Field               | Type               | Meaning                                                   |
-| :------------------ | :----------------- | :-------------------------------------------------------- |
-| Status              | single select      | Ideas, Todo, In progress, Done                            |
-| Priority            | single select      | P0 (highest), P1, P2; empty means not yet refined         |
-| Iteration           | iteration          | The Sprint, 7 days long                                   |
-| Estimate            | number             | The Story Points slot, intentionally empty                |
-| Parent issue        | system field       | Links a Task to the Feature it serves                     |
-| Sub-issues progress | system field       | Share of closed sub-issues, used as the feature roll-up   |
-| Start date          | date               | Used by the Roadmap view                                  |
-| Target date         | date               | Used by the Roadmap view                                  |
+| Field               | Type          | Meaning                                                 |
+| :------------------ | :------------ | :------------------------------------------------------ |
+| Status              | single select | Ideas, Todo, In progress, Done                          |
+| Priority            | single select | P0 (highest), P1, P2; empty means not yet refined       |
+| Iteration           | iteration     | The Sprint, 7 days long                                 |
+| Estimate            | number        | The Story Points slot, intentionally empty              |
+| Parent issue        | system field  | Links a Task to the Feature it serves                   |
+| Sub-issues progress | system field  | Share of closed sub-issues, used as the feature roll-up |
+| Start date          | date          | Used by the Roadmap view                                |
+| Target date         | date          | Used by the Roadmap view                                |
 
 `Status` carries the workflow. `Ideas` is an inbox for items that were not accepted into the backlog yet, and sprint views exclude it. `Done` means the issue is closed, so it is terminal.
 
@@ -49,10 +49,10 @@ Snapshot on 2026-12-09: 33 items, 18 fields, 6 views[^project].
 
 Limits are set per view, not globally. The counters in the screenshots show them in the form `current/limit`.
 
-| View                     | `Todo` | `In progress` | Where the number comes from          |
-| :----------------------- | :----- | :------------ | :----------------------------------- |
-| Team Board               | 30     | 7             | Team decision                        |
-| Team Current iteration   | 35     | 21            | View setting, looser than the team's |
+| View                   | `Todo` | `In progress` | Where the number comes from          |
+| :--------------------- | :----- | :------------ | :----------------------------------- |
+| Team Board             | 30     | 7             | Team decision                        |
+| Team Current iteration | 35     | 21            | View setting, looser than the team's |
 
 `Ideas` and `Done` have no limit. GitHub only turns a column counter red when a limit is exceeded, so a breached limit is a warning for the team, not a hard block. The team decision is 30 and 7 for the Team Board, where the `In progress` cap equals the team size (seven people); the sprint view keeps its own larger numbers, so a green counter there does not mean the team's limit holds.
 
@@ -60,12 +60,12 @@ Limits are set per view, not globally. The counters in the screenshots show them
 
 Issue #1 asked for fields named `Sprint` and `Story Points`. The board uses the names that GitHub provides, and the mapping is deliberate[^issue-1]:
 
-| Issue #1 name | Board field | Reason                                                              |
-| :------------ | :---------- | :------------------------------------------------------------------ |
-| Sprint        | Iteration   | Native sprint field; every filter uses the `iteration:` qualifier   |
-| Story Points  | Estimate    | Number field reserved for points, kept empty by decision            |
-| Status        | Status      | Same name                                                           |
-| Priority      | Priority    | Same name                                                           |
+| Issue #1 name | Board field | Reason                                                            |
+| :------------ | :---------- | :---------------------------------------------------------------- |
+| Sprint        | Iteration   | Native sprint field; every filter uses the `iteration:` qualifier |
+| Story Points  | Estimate    | Number field reserved for points, kept empty by decision          |
+| Status        | Status      | Same name                                                         |
+| Priority      | Priority    | Same name                                                         |
 
 Renaming `Iteration` would desynchronise the views and the process notes in `docs/processes/tooling/`, which describe the field as Iteration.
 
@@ -89,14 +89,14 @@ Two rules follow from that:
 
 ## View catalog
 
-| View                     | Layout  | Filter                                                          | Layout mapping                    | Purpose                                                        |
-| :----------------------- | :------ | :-------------------------------------------------------------- | :-------------------------------- | :------------------------------------------------------------- |
-| Backlog                  | table   | none                                                            | sorted by Status descending       | Flat audit of all 33 items, including Done                     |
-| Team Board               | board   | none                                                            | columns Status, rows Priority     | Whole-team picture with priority as the first dimension        |
-| Team Current iteration   | board   | `iteration:@current -status:Ideas`                              | columns Status                    | Sprint board: everything planned for the running iteration     |
-| Roadmap                  | roadmap | `has:iteration`                                                 | sorted by Iteration ascending     | Timeline of the four sprints                                   |
-| My items                 | table   | `assignee:@me -status:Ideas iteration:@current,@next`           | sorted by Iteration               | Personal list for the current and the next sprint              |
-| My board                 | board   | `assignee:@me -status:Ideas iteration:@current`                 | columns Status                    | Personal kanban for the current sprint                         |
+| View                   | Layout  | Filter                                                | Layout mapping                | Purpose                                                    |
+| :--------------------- | :------ | :---------------------------------------------------- | :---------------------------- | :--------------------------------------------------------- |
+| Backlog                | table   | none                                                  | sorted by Status descending   | Flat audit of all 33 items, including Done                 |
+| Team Board             | board   | none                                                  | columns Status, rows Priority | Whole-team picture with priority as the first dimension    |
+| Team Current iteration | board   | `iteration:@current -status:Ideas`                    | columns Status                | Sprint board: everything planned for the running iteration |
+| Roadmap                | roadmap | `has:iteration`                                       | sorted by Iteration ascending | Timeline of the four sprints                               |
+| My items               | table   | `assignee:@me -status:Ideas iteration:@current,@next` | sorted by Iteration           | Personal list for the current and the next sprint          |
+| My board               | board   | `assignee:@me -status:Ideas iteration:@current`       | columns Status                | Personal kanban for the current sprint                     |
 
 The assignment brief lists five views; `My board` is a sixth, added for daily personal work. It does not change the shared views.
 
@@ -104,7 +104,7 @@ The assignment brief lists five views; `My board` is a sixth, added for daily pe
 
 The team keeps one sprint view, `iteration:@current -status:ideas`, without a `type:` qualifier. The count therefore mixes Features with their own Tasks: on 2026-12-09 it showed 28 items. Five items still have no type, so adding `type:Task` today would hide them without a warning, and typing the backlog is not a Sprint 1 task. The report states that the sprint count mixes both levels, so no reader mistakes 28 items for 28 Tasks.
 
-The earlier `parent-issue:` qualifier that truncated this filter was removed; the views captured in [Sprint 1 evidence](../../products/sprints/sprint-1/evidence/README.md) show the clean filter. The trap is still described in [GitHub Projects board pitfalls](github-projects-board-pitfalls.md), because a hand-typed qualifier can reintroduce it.
+The earlier `parent-issue:` qualifier that truncated this filter was removed; the views captured in [Sprint 1 evidence](../../products/sprints/sprint-1/evidence/README.md) show the clean filter[^filter-docs]. The trap is still described in [GitHub Projects board pitfalls](github-projects-board-pitfalls.md), because a hand-typed qualifier can reintroduce it.
 
 ### Grouping by Parent issue is a slice, not a column
 
@@ -112,13 +112,13 @@ GitHub board columns accept only single select or iteration fields, so `Parent i
 
 ## Iteration cadence
 
-| Iteration   | Start      | End        | Note                          |
-| :---------- | :--------- | :--------- | :---------------------------- |
-| Iteration 1 | 2026-12-06 | 2026-12-12 | Sunday to Saturday            |
-| Iteration 2 | 2026-12-13 | 2026-12-19 | Sunday to Saturday            |
-| no iteration| 2026-12-20 | 2027-01-02 | Holiday break, deliberate     |
-| Iteration 3 | 2027-01-03 | 2027-01-09 | Sunday to Saturday            |
-| Iteration 4 | 2027-01-10 | 2027-01-16 | Sunday to Saturday            |
+| Iteration    | Start      | End        | Note                      |
+| :----------- | :--------- | :--------- | :------------------------ |
+| Iteration 1  | 2026-12-06 | 2026-12-12 | Sunday to Saturday        |
+| Iteration 2  | 2026-12-13 | 2026-12-19 | Sunday to Saturday        |
+| no iteration | 2026-12-20 | 2027-01-02 | Holiday break, deliberate |
+| Iteration 3  | 2027-01-03 | 2027-01-09 | Sunday to Saturday        |
+| Iteration 4  | 2027-01-10 | 2027-01-16 | Sunday to Saturday        |
 
 The field is configured with a 7-day duration and Monday as the start day, but the existing iterations start on Sunday. The mismatch matters for the future: an iteration created through the UI or API will start on Monday and break the pattern unless the setting is aligned first.
 
@@ -130,6 +130,9 @@ The two-week gap between Iteration 2 and Iteration 3 is a planned holiday break.
 - [How we work as a team: pre-sprint meeting](team-working-agreement.md): the cadence and agreements this board configuration serves.
 
 [^issue-1]: Issue #1, "Stworzenie i konfiguracja widoków tablicy w GitHub Projects", <https://github.com/TR0U8L3-gif/bricks-and-sprints/issues/1>.
+
 [^project]: GitHub Project #5, "bricks and sprints project", read through the GraphQL API on 2026-12-09, <https://github.com/users/TR0U8L3-gif/projects/5>.
+
 [^board-docs]: GitHub Docs, "Customizing the board layout: setting the column field in board layout", <https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout>.
+
 [^filter-docs]: GitHub Docs, "Filtering projects", <https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects>.

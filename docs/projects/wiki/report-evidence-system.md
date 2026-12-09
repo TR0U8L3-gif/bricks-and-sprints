@@ -46,7 +46,7 @@ The final report **compiles** the sprint packs. It does not invent them again. U
 
 Sprint packs live under the products folder.[^products-readme]
 
-```
+``` shell
 docs/products/sprints/sprint-N/
   README.md            # index: dates, Sprint Goal, roles, links
   planning.md          # Sprint Goal, selected items, risks, decisions
@@ -64,15 +64,15 @@ The flat variant with one `sprint-N.md` file plus central board assets was rejec
 
 ## Per-sprint rhythm
 
-| Moment                | What to do                                                                 | Time   | Output                                                 |
-| :-------------------- | :------------------------------------------------------------------------- | :----- | :----------------------------------------------------- |
-| Setup, once           | Screenshot all views, fields, WIP limits, workflow, and the issue template | 15 min | Shared practices chapter                               |
-| Planning, sprint start | Write the Sprint Goal, list selected issues, take two screenshots         | 15 min | `planning.md`, `backlog-before.png`, `board-start.png` |
-| Daily, every day      | Comment under the active issue; no separate notes                          | 2 min  | Trace in issues                                        |
-| Review, Friday        | Write the demo and feedback note, capture the chart, run the summary       | 15 min | `review.md`, `burn-up-end.png`, `summary.md`           |
-| Retrospective, Friday | Write the retro and create an issue per action item                        | 10 min | `retrospective.md`                                     |
-| Sprint close, Saturday | Write `increment.md`, close Done issues, move unfinished work             | 10 min | Complete sprint pack                                   |
-| Change, ad hoc        | Add a change entry and open a `change` issue                               | 5 min  | Change-handling register                               |
+| Moment                 | What to do                                                                 | Time   | Output                                                 |
+| :--------------------- | :------------------------------------------------------------------------- | :----- | :----------------------------------------------------- |
+| Setup, once            | Screenshot all views, fields, WIP limits, workflow, and the issue template | 15 min | Shared practices chapter                               |
+| Planning, sprint start | Write the Sprint Goal, list selected issues, take two screenshots          | 15 min | `planning.md`, `backlog-before.png`, `board-start.png` |
+| Daily, every day       | Comment under the active issue; no separate notes                          | 2 min  | Trace in issues                                        |
+| Review, Friday         | Write the demo and feedback note, capture the chart, run the summary       | 15 min | `review.md`, `burn-up-end.png`, `summary.md`           |
+| Retrospective, Friday  | Write the retro and create an issue per action item                        | 10 min | `retrospective.md`                                     |
+| Sprint close, Saturday | Write `increment.md`, close Done issues, move unfinished work              | 10 min | Complete sprint pack                                   |
+| Change, ad hoc         | Add a change entry and open a `change` issue                               | 5 min  | Change-handling register                               |
 
 Sprints run Sunday to Saturday on the board, so Planning happens on the first day and the Review, the Retrospective, and the close fall on the last two days. The team meeting record fixes Friday for the Review and the Retrospective; when Friday is impossible, both move to Saturday, but never into the next sprint.
 

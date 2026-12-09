@@ -24,8 +24,8 @@ Sub issues per feature:
 
 Six views of the shared project were captured three days into the sprint. The file names below are exactly the names stored in the repository; the batch skips number 6, so `github.com_users_TR0U8L3-gif_projects_5_views_6.png` does not exist and was never part of the evidence.
 
-| View                   | File                                                | Filter                                                | Items |
-| :--------------------- | :-------------------------------------------------- | :---------------------------------------------------- | :---- |
+| View                   | File                                                  | Filter                                                | Items |
+| :--------------------- | :---------------------------------------------------- | :---------------------------------------------------- | :---- |
 | Backlog                | `github.com_users_TR0U8L3-gif_projects_5_views_1.png` | none                                                  | 33    |
 | Team Board             | `github.com_users_TR0U8L3-gif_projects_5_views_2.png` | none                                                  | 33    |
 | Team Current iteration | `github.com_users_TR0U8L3-gif_projects_5_views_3.png` | `iteration:@current -status:ideas`                    | 28    |
