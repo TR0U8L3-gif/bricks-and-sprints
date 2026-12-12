@@ -1,0 +1,78 @@
+name: Docs check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.13"
+  NODE_VERSION: "22"
+  MARKDOWNLINT_VERSION: "0.24.2"
+  CSPELL_VERSION: "10.7.0"
+  CSPELL_PL_VERSION: "3.0.8"
+
+jobs:
+  docs:
+    name: Docs structure and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Validate docs structure, links, and OKF fields
+        run: python3 tools/agents/grimoire/scripts/check_docs.py --strict
+
+      - name: Validate the Grimoire package and run its tests
+        run: python3 tools/agents/grimoire/scripts/doctor.py --tests
+
+      - name: Check the documentation publish staging
+        run: python3 .github/scripts/prepare_content.py docs "${RUNNER_TEMP}/quartz-content"
+
+  lint:
+    name: Markdown and spelling
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@${{ env.MARKDOWNLINT_VERSION }} "**/*.md" "#node_modules" "#.session"
+
+      - name: Check spelling
+        run: >
+          npx --yes
+          -p cspell@${{ env.CSPELL_VERSION }}
+          -p @cspell/dict-pl_pl@${{ env.CSPELL_PL_VERSION }}
+          cspell --no-progress --gitignore "**/*.md" "**/*.py" "**/*.yml"
+
+  gate:
+    name: Gate
+    needs: [docs, lint]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail when a validator failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
