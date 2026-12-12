@@ -19,6 +19,7 @@ Compiled knowledge about **Bricks & Sprints**, a stop-motion film (creative conc
 - [GitHub Projects board model and views](github-projects-board.md): field semantics, view catalog, and iteration cadence of the team board.
 - [GitHub Projects board pitfalls](github-projects-board-pitfalls.md): symptoms, causes, and fixes for the board traps the team already hit.
 - [Issue templates: features, tasks, and bugs](issue-templates.md): which form to use, what it sets automatically, and which planning fields stay on the board.
+- [Pull request documentation gate](pr-documentation-gate.md): which validators run on a pull request, how to run them locally, and which half of the merge block lives outside the repository.
 
 ## Reporting and evidence
 
