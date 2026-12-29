@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>13-1 Zadowolony zespół</title>
+  <style>@font-face{font-family:'Baloo 2';font-weight:600;src:url('../../fonts/Baloo2-SemiBold.ttf')}text{font-family:'Baloo 2','Comic Sans MS',sans-serif;font-weight:600}</style>
+  <rect id="box" x="479" y="829" width="962" height="191" rx="18" fill="#101418" fill-opacity=".82"/>
+  <g id="label"><rect x="854" y="802" width="211" height="52" rx="12" fill="#FFD23F"/>
+  <text x="960" y="840" font-size="34" fill="#101418" text-anchor="middle">NARRATOR</text></g>
+  <text font-size="52" fill="#FFFFFF" text-anchor="middle"><tspan x="960" y="915">Zespół świętuje i wspomina,</tspan><tspan x="960" y="977">co poszło dobrze, a co go zaskoczyło.</tspan></text>
+</svg>

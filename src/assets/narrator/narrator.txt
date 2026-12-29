@@ -1,0 +1,70 @@
+# 01 | Pierwsze spotkanie z klientem | 20
+Do firmy budowlanej przychodzi klient. Chce mieć dom, ale nie mówi dokładnie jaki.
+
+Zespół musi zacząć od własnych pomysłów.
+
+# 02 | Budowa według własnej wizji | 20
+Pięciu budowlańców rusza do pracy. Każdy buduje po swojemu, bo szczegółów nikt nie ustalił.
+
+Po krótkim sprincie stoi pierwszy dom. Prosty, ale prawdziwy.
+
+Klient może go obejrzeć już teraz, zamiast czekać miesiącami.
+
+# 03 | Prezentacja pierwszego przyrostu | 25
+Klient ogląda dom i dopiero teraz widzi, czego naprawdę chce.
+
+Po to jest przegląd sprintu: pokazujemy efekt i od razu zbieramy uwagi.
+
+# 04 | Backlog Refinement | 30
+Product Owner zamienia życzenia klienta w user stories: kto, czego i po co potrzebuje.
+
+Do każdej dopisuje kryteria akceptacji. Najważniejsze trafiają na górę Product Backlogu.
+
+# 05 | Planning Poker | 25
+Zespół wycenia user story w punktach. Wszyscy odkrywają karty naraz: 13, 5 i 8.
+
+Różnice to sygnał do rozmowy. Po niej zespół ustala wspólną liczbę.
+
+# 06 | Sprint Planning i Cel Sprintu | 20
+Zespół bierze z góry backlogu tylko tyle user stories, ile zdoła ukończyć.
+
+Garaż i auto muszą poczekać. Na tablicy pojawia się Cel Sprintu.
+
+# 07 | Realizacja zadań i tablica Scrum | 25
+Dom patrzy już na wschód, a na piętrze przybywają dwa okna.
+
+Karteczki wędrują po tablicy, więc każdy widzi, co jest gotowe, a co jeszcze w toku.
+
+Obok domu wyrastają altanka i kopalnia.
+
+# 08 | Klient zmienia zdanie | 25
+Klient jest zachwycony, ale zmienia zdanie. Zamiast garażu i auta chce konia i krowę.
+
+W Scrumie to nie katastrofa. Zmiana to cenna informacja.
+
+# 09 | Doprecyzowanie zmian klienta | 20
+Product Owner dopytuje o szczegóły i zapisuje nową user story z kryteriami akceptacji.
+
+# 11 | Aktualizacja backlogu | 15
+Nowa user story o zagrodzie trafia na samą górę. Garaż spada na dół, a auto zostaje skreślone.
+
+Najpierw robimy to, co daje klientowi największą wartość.
+
+# 12 | Nowe wymagania i odbiór projektu | 35
+W ostatnim sprincie powstaje zagroda. Koń i krowa mogą się wprowadzać.
+
+Zagroda spełnia kryteria akceptacji, a klient zatwierdza projekt.
+
+# 13 | Zadowolony zespół | 25
+Zespół świętuje i wspomina, co poszło dobrze, a co go zaskoczyło.
+
+Ten etap się kończy, ale produkt może rosnąć dalej, gdy klient wróci z nowymi pomysłami.
+
+# 14 | Outro | 30
+To była historia o budowie domu, ale tak samo pracuje się w Scrumie nad oprogramowaniem.
+
+Zamiast ścian i okien powstają aplikacje, sprint po sprincie, razem z klientem.
+
+Słuchamy, pokazujemy efekty i reagujemy na zmiany.
+
+Nie budujemy na ślepo. Tworzymy to, czego klient naprawdę potrzebuje!
